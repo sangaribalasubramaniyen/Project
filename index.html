@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sangari Balasubramaniyen | Developer Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eef2f8;
+      --surface: #ffffff;
+      --text: #17243b;
+      --muted: #52627a;
+      --accent: #315bd6;
+      --soft: #e8eefe;
+      --border: #dce3ef;
+      --shadow: 0 18px 45px rgba(26, 45, 83, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #101827;
+      --surface: #1c283b;
+      --text: #edf2ff;
+      --muted: #b6c4da;
+      --accent: #a5baff;
+      --soft: #293b60;
+      --border: #35445c;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: radial-gradient(ellipse at top left, var(--soft), transparent 65%), var(--background);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .card {
+      width: min(100%, 660px);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .banner {
+      height: 110px;
+      background: linear-gradient(120deg, #223d83, #416bd9 58%, #67b5c8);
+      position: relative;
+    }
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(125deg, transparent 0 35px, rgba(255,255,255,.06) 36px 38px);
+    }
+    .content { padding: 0 38px 34px; min-width: 0; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 84px;
+      height: 84px;
+      margin-top: -42px;
+      border: 5px solid var(--surface);
+      border-radius: 24px;
+      background: #315bd6;
+      color: white;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -.06em;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -53px;
+      position: relative;
+      margin-bottom: 28px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+      margin: 0 0 8px;
+    }
+    .role { color: var(--muted); margin: 0; font-size: 1.08rem; }
+    .section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: .8rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .skills li {
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .email { min-width: 0; max-width: 100%; color: var(--muted); overflow-wrap: anywhere; font-size: .95rem; }
+    .status { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .content { padding: 0 20px 22px; }
+      .banner { height: 88px; }
+      .toolbar { margin-top: -50px; margin-bottom: 24px; }
+      .toolbar button { padding: 8px 11px; font-size: .85rem; }
+      .contact { gap: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="content">
+      <div class="avatar" aria-hidden="true">SB</div>
+      <div class="toolbar">
+        <button id="theme-toggle" type="button">Dark mode</button>
+      </div>
+      <h1>Sangari Balasubramaniyen</h1>
+      <p class="role">Software Engineer | Python Backend Developer</p>
+      <section class="section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <ul class="skills">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>React.js</li>
+        </ul>
+      </section>
+      <section class="section" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact">
+          <button class="primary" id="copy-email" type="button">Copy email</button>
+          <span class="email" id="email">sangaribala117@gmail.com</span>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const copyButton = document.getElementById('copy-email');
+    const email = document.getElementById('email');
+    const status = document.getElementById('copy-status');
+
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeToggle.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+
+    let initialTheme;
+    try {
+      initialTheme = localStorage.getItem('profile-theme');
+    } catch (_) {
+      // Storage may be unavailable for local files.
+    }
+    if (initialTheme !== 'dark' && initialTheme !== 'light') {
+      initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    setTheme(initialTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('profile-theme', next);
+      } catch (_) {
+        // The toggle still works when storage is unavailable.
+      }
+    });
+
+    function copyFallback(value) {
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy failed');
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+
+    copyButton.addEventListener('click', async () => {
+      const value = email.textContent.trim();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+          } catch (_) {
+            copyFallback(value);
+          }
+        } else {
+          copyFallback(value);
+        }
+        status.textContent = 'Email copied to clipboard.';
+      } catch (_) {
+        status.textContent = 'Could not copy automatically. Please select the email address.';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
